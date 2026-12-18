@@ -1,4 +1,4 @@
-**Live site:** https://siddhubn.github.io/quiz-app-js/
+**More Clarity at :** https://siddhubn.github.io/quiz-app-js/
 
 **[Check out the live demo ↗](https://siddhubn.github.io/quiz-app-js/)**
 
