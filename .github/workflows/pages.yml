@@ -26,10 +26,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run build -- --base=/quiz-app-js/
+      - run: npm run build -- --base=./ --outDir=docs/app
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
-          path: dist
+          path: docs
 
   deploy:
     needs: build

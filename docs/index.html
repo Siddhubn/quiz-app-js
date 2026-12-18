@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiz App — Five questions, then a score</title>
+  <meta name="description" content="Quiz App is a React page that asks five multiple-choice questions, one at a time, and shows your score after the last answer is submitted.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0b0b">
+  <link rel="canonical" href="https://siddhubn.github.io/quiz-app-js/">
+  <meta property="og:title" content="Quiz App">
+  <meta property="og:description" content="Quiz App is a React page that asks five multiple-choice questions, one at a time, and shows your score after the last answer is submitted.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://siddhubn.github.io/quiz-app-js/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#content">Quiz App</a>
+      <nav class="site-nav" aria-label="Sections">
+        <ul>
+          <li><a href="#what">What it is</a></li>
+          <li><a href="#used">Where it's used</a></li>
+          <li><a href="#run">Run locally</a></li>
+          <li><a href="#stack">Tech stack</a></li>
+          <li><a href="#future">Future scope</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="content">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">JavaScript · React</p>
+          <h1 id="content" tabindex="-1">Quiz App</h1>
+          <p class="tagline">Five multiple-choice questions, one at a time, then your score.</p>
+          <ul class="badges" aria-label="Technologies">
+            <li>React</li>
+            <li>Vite</li>
+            <li>Bootstrap</li>
+            <li>JavaScript</li>
+          </ul>
+          <div class="hero-actions">
+            <a class="btn btn-github" href="https://github.com/Siddhubn/quiz-app-js">View on GitHub</a>
+            <a class="btn btn-live" href="app/">Live Preview</a>
+          </div>
+        </div>
+        <aside class="hero-aside">
+          <svg class="mark" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+            <rect x="36" y="28" width="88" height="104" stroke="#ffffff" stroke-width="3"/>
+            <rect x="36" y="28" width="88" height="16" fill="#e10600"/>
+            <rect x="50" y="60" width="60" height="8" fill="#ffffff"/>
+            <rect x="50" y="76" width="42" height="8" fill="#ffffff"/>
+            <rect x="50" y="98" width="14" height="14" stroke="#e10600" stroke-width="3"/>
+            <path d="M53 105.5 56.5 109 64 100" stroke="#e10600" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="72" y="101" width="34" height="8" fill="#ffffff"/>
+          </svg>
+          <dl class="aside-facts">
+            <div>
+              <dt>Bank</dt>
+              <dd>five questions in one array</dd>
+            </div>
+            <div>
+              <dt>Step</dt>
+              <dd>one radio choice, then Submit</dd>
+            </div>
+            <div>
+              <dt>End</dt>
+              <dd>score stays on the page</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="what" aria-labelledby="what-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">01</p>
+          <h2 id="what-heading">What it is</h2>
+        </div>
+        <div class="prose">
+          <p>Quiz App is a single React page. It keeps the question list, the current index, the selected option, and the score in component state. There is no server and no router.</p>
+          <p>You read one question, pick a radio option, and press Submit. If the selected value matches that question's <code>answer</code>, the score goes up by one. The next question replaces the form. After the fifth question, the page swaps the form for a results heading and the score.</p>
+          <p>The questions live in <code>src/Components/questionbank/questionbank.jsx</code>. The bank has five items. Each item has an id, a question, four options, and an answer string. Submitting with nothing selected does not match, so it adds no point, and the quiz still moves on.</p>
+        </div>
+        <div class="card-grid">
+          <article class="card">
+            <h3>One question at a time</h3>
+            <p><code>Question</code> renders the id, the text, and the options for <code>questionBank[currentQuestion]</code>. The heading in the page is <code>QUIZ APP</code>.</p>
+          </article>
+          <article class="card">
+            <h3>Radio options</h3>
+            <p><code>Options</code> maps the four strings to radio inputs that share the name <code>option</code>. The checked input is the one that matches <code>selectedOption</code>.</p>
+          </article>
+          <article class="card">
+            <h3>Score in state</h3>
+            <p><code>checkAnswer</code> compares the selected value to the current answer. A match adds 1 to <code>score</code>. The comparison is a string match, including the spelling stored in the bank.</p>
+          </article>
+          <article class="card">
+            <h3>Results screen</h3>
+            <p>When <code>quizEnd</code> is true, <code>Score</code> prints <code>Results</code> and <code>Your score: N</code>. It does not show the total number of questions, and it has no button to start again.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="used" aria-labelledby="used-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">02</p>
+          <h2 id="used-heading">Where it's used</h2>
+        </div>
+        <div class="prose">
+          <p>You open this in a browser. Nothing else in the repo imports it. The questions are written in the source file, and the score lasts for that page load.</p>
+        </div>
+        <div class="split-grid">
+          <article class="card">
+            <h3>A short quiz</h3>
+            <p>Answer the five questions in order. The topics in the bank are capitals and a few general items, such as the capital of Karnataka and the capital of India.</p>
+          </article>
+          <article class="card">
+            <h3>The dev server</h3>
+            <p><code>npm run dev</code> starts Vite. <code>vite.config.js</code> does not set a port or a base path, so the terminal prints Vite's own local URL.</p>
+          </article>
+          <article class="card">
+            <h3>The Pages copy</h3>
+            <p>The GitHub Actions workflow builds this app into <code>docs/app/</code> and publishes the <code>docs</code> folder. Live Preview on this page opens that build.</p>
+          </article>
+          <article class="card">
+            <h3>A longer bank</h3>
+            <p>The README says the app starts with five questions and that you can add more. New items go in the <code>qBank</code> array. The page walks the array until it ends.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="run" aria-labelledby="run-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">03</p>
+          <h2 id="run-heading">Run it locally</h2>
+        </div>
+        <div class="prose">
+          <h3>Prerequisites</h3>
+          <ul class="plain-list">
+            <li>Node.js and npm. The Pages workflow installs Node 22.</li>
+            <li>A current browser.</li>
+          </ul>
+          <p>The app does not read environment variables. There is no <code>.env</code> file in the repo.</p>
+        </div>
+
+        <div class="copyable">
+          <div class="code-bar">
+            <p class="block-label">Clone and install</p>
+            <div class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="cmd-install" aria-label="Copy install commands">
+                <svg class="icon icon-copy" aria-hidden="true"><use href="#i-copy"></use></svg>
+                <svg class="icon icon-check" aria-hidden="true"><use href="#i-check"></use></svg>
+              </button>
+              <span class="tip" role="status"></span>
+            </div>
+          </div>
+          <pre tabindex="0"><code id="cmd-install">git clone https://github.com/Siddhubn/quiz-app-js.git
+cd quiz-app-js
+npm install</code></pre>
+        </div>
+        <p><code>package-lock.json</code> is in the repo. The Pages workflow installs with <code>npm ci</code> instead of <code>npm install</code>.</p>
+
+        <div class="copyable">
+          <div class="code-bar">
+            <p class="block-label">Dev server</p>
+            <div class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="cmd-dev" aria-label="Copy dev server command">
+                <svg class="icon icon-copy" aria-hidden="true"><use href="#i-copy"></use></svg>
+                <svg class="icon icon-check" aria-hidden="true"><use href="#i-check"></use></svg>
+              </button>
+              <span class="tip" role="status"></span>
+            </div>
+          </div>
+          <pre tabindex="0"><code id="cmd-dev">npm run dev</code></pre>
+        </div>
+        <p>Open the URL Vite prints. The script in <code>package.json</code> is <code>vite</code>.</p>
+
+        <div class="copyable">
+          <div class="code-bar">
+            <p class="block-label">Production build</p>
+            <div class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="cmd-build" aria-label="Copy production build command">
+                <svg class="icon icon-copy" aria-hidden="true"><use href="#i-copy"></use></svg>
+                <svg class="icon icon-check" aria-hidden="true"><use href="#i-check"></use></svg>
+              </button>
+              <span class="tip" role="status"></span>
+            </div>
+          </div>
+          <pre tabindex="0"><code id="cmd-build">npm run build</code></pre>
+        </div>
+        <p><code>npm run build</code> writes <code>dist/</code>. Vite's default base is <code>/</code> because <code>vite.config.js</code> does not set one. <code>npm run preview</code> serves that <code>dist/</code> folder.</p>
+
+        <div class="copyable">
+          <div class="code-bar">
+            <p class="block-label">Pages build</p>
+            <div class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="cmd-pages" aria-label="Copy Pages build command">
+                <svg class="icon icon-copy" aria-hidden="true"><use href="#i-copy"></use></svg>
+                <svg class="icon icon-check" aria-hidden="true"><use href="#i-check"></use></svg>
+              </button>
+              <span class="tip" role="status"></span>
+            </div>
+          </div>
+          <pre tabindex="0"><code id="cmd-pages">npm run build -- --base=./ --outDir=docs/app</code></pre>
+        </div>
+        <p>That is the command in <code>.github/workflows/pages.yml</code>. <code>base=./</code> keeps asset URLs relative to <code>docs/app/</code>, so the quiz loads at <code>app/</code> on the Pages site. The workflow then uploads the whole <code>docs</code> folder.</p>
+      </div>
+    </section>
+
+    <section class="section" id="stack" aria-labelledby="stack-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">04</p>
+          <h2 id="stack-heading">Tech stack</h2>
+        </div>
+        <ul class="stack">
+          <li>
+            <strong>React 19</strong>
+            <p>Class components in <code>App.jsx</code>, <code>question.jsx</code>, <code>option.jsx</code>, and <code>score.jsx</code>. <code>main.jsx</code> mounts the app with <code>createRoot</code>.</p>
+          </li>
+          <li>
+            <strong>Vite</strong>
+            <p>Dev server and production build. <code>@vitejs/plugin-react</code> is configured with <code>babel-plugin-react-compiler</code>.</p>
+          </li>
+          <li>
+            <strong>Bootstrap 5</strong>
+            <p><code>App.jsx</code> imports <code>bootstrap/dist/css/bootstrap.min.css</code>. Options use <code>form-check</code>, and the page shell uses Bootstrap flex utilities.</p>
+          </li>
+          <li>
+            <strong>JavaScript</strong>
+            <p>The app source is JSX and JavaScript. The <code>@types</code> packages are dev dependencies and are not imported by the page.</p>
+          </li>
+          <li>
+            <strong>ESLint 9</strong>
+            <p><code>eslint.config.js</code> and <code>npm run lint</code>. The lint script is <code>eslint .</code>.</p>
+          </li>
+          <li>
+            <strong>GitHub Actions</strong>
+            <p><code>.github/workflows/pages.yml</code> runs on pushes to <code>main</code>, builds the quiz into <code>docs/app</code>, and deploys the <code>docs</code> folder with <code>actions/deploy-pages</code>.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="future" aria-labelledby="future-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">05</p>
+          <h2 id="future-heading">Future scope</h2>
+        </div>
+        <div class="prose">
+          <p>These are the next steps already implied by the code, not a new product plan.</p>
+        </div>
+        <ol class="steps">
+          <li>Give the results screen a way to start again. <code>Score</code> receives <code>onNextQuestion</code> and <code>className</code> and uses neither. <code>handleNextQuestion</code> does not reset <code>currentQuestion</code>, <code>selectedOption</code>, or <code>score</code> after the quiz ends.</li>
+          <li>Remove or repair <code>src/Components/question.js</code>. Nothing imports it. It imports <code>../Option</code>, and that module is not in the repo. The page uses <code>question.jsx</code>.</li>
+          <li>Drop the unused Vite starter rules in <code>src/App.css</code> for <code>.logo</code>, <code>.card</code>, and <code>.read-the-docs</code>. No component uses those classes.</li>
+          <li>Fix the first answer string in the bank. The capital of Karnataka is stored as <code>Banglore</code>, and the score check requires that exact spelling.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Built by <a href="https://github.com/Siddhubn">Siddharth B N</a></p>
+    </div>
+  </footer>
+
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="i-copy" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75"></rect>
+      <path d="M16 8V5H4v12h3" fill="none" stroke="currentColor" stroke-width="1.75"></path>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="M5 12.5 10 17.5 19 7.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
+    </symbol>
+  </svg>
+  <script src="script.js"></script>
+</body>
+</html>
